@@ -2,7 +2,7 @@
 name = "comfyui-ait"
 description = "Use Facebook Meta's AITemplate repo for faster inference using cpp/cuda."
 version = "1.0.0"
-license = "LICENSE"
+license = { file = "LICENSE" }
 dependencies = ["aitemplate"]
 
 [project.urls]
