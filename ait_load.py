@@ -90,8 +90,11 @@ class AITPatch:
 class AIT_Unet_Loader:
     @classmethod
     def INPUT_TYPES(s):
+        ait_names = folder_paths.get_filename_list("ait")
+        if len(ait_names) == 0:
+            ait_names = ["No AIT models found"]
         return {"required": { "model": ("MODEL", ),
-                              "ait_name": (folder_paths.get_filename_list("ait"), ),
+                              "ait_name": (ait_names, {"default": ait_names[0]}),
                              }}
     RETURN_TYPES = ("MODEL",)
     FUNCTION = "load_ait"
@@ -99,6 +102,8 @@ class AIT_Unet_Loader:
     CATEGORY = "loaders/AIT"
 
     def load_ait(self, model, ait_name):
+        if not ait_name or ait_name == "No AIT models found":
+            raise ValueError("No AIT models found. Download and place .so/.dll files in models/ait.")
         ait_path = folder_paths.get_full_path("ait", ait_name)
         patch = AITPatch(model, ait_path)
         model_ait = model.clone()
